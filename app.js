@@ -395,7 +395,9 @@
     var g = cv.getContext('2d');
 
     var fontBlack = '"Black Han Sans", "Gothic A1", sans-serif';
-    var fontBody = '"Gothic A1", "Apple SD Gothic Neo", sans-serif';
+    /* 카드의 한글은 시스템 폰트로 그린다. 웹폰트는 유니코드 서브셋이라
+       캔버스에서 처음 쓰는 음절이 두부(□)로 나올 수 있다. */
+    var fontBody = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Gothic A1",sans-serif';
 
     /* 배경 */
     var bg = g.createLinearGradient(0, 0, W, H);
@@ -412,7 +414,7 @@
     g.fillText('앱팩 스낵 · 60초 스피드 퀴즈', 80, 118);
 
     g.fillStyle = '#241711';
-    g.font = '400 62px ' + fontBlack;
+    g.font = '800 62px ' + fontBody;
     g.fillText(rec.name, 80, 210);
 
     /* 점수 */
