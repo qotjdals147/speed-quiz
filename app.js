@@ -492,6 +492,16 @@
 
   function safeName(s) { return String(s).replace(/[\\/:*?"<>|\s]+/g, '-'); }
 
+  /* 파일 공유 시트는 손가락으로 쓰는 기기에서만 쓴다.
+     PC 브라우저는 canShare가 true여도 공유 창이 뜨지 않고 멈추는 경우가 있어 다운로드로 보낸다. */
+  function canShareFiles(file) {
+    if (!navigator.canShare || !navigator.share) return false;
+    try {
+      if (!navigator.canShare({ files: [file] })) return false;
+    } catch (e) { return false; }
+    return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  }
+
   function shareCard() {
     var rec = lastRec();
     if (!rec) { toast('먼저 라운드를 진행해 주세요'); return; }
@@ -507,7 +517,7 @@
       if (!blob) { toast('카드 이미지를 만들지 못했어요'); return; }
       var file = new File([blob], 'speed-quiz-' + safeName(rec.name) + '.png', { type: 'image/png' });
       var text = summary(rec);
-      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      if (canShareFiles(file)) {
         return navigator.share({ files: [file], title: '60초 스피드 퀴즈 결과', text: text }).then(function () {
           toast('공유 창을 열었어요');
         }).catch(function (err) {
