@@ -177,6 +177,7 @@
   function renderSetup() {
     paintTeamCount(); paintCats(); paintDurs(); renderNames(); renderBoard();
     setup.hidden = false; play.hidden = true; result.hidden = true;
+    document.body.classList.remove('is-playing');
   }
 
   /* ── 점수판 ───────────────────────────── */
@@ -239,6 +240,7 @@
   function startRound() {
     var team = state.teams[state.cur] || state.teams[0];
     setup.hidden = true; result.hidden = true; play.hidden = false;
+    document.body.classList.add('is-playing');
     playTeam.textContent = team.name || ((state.cur + 1) + '팀');
     roundLabel.textContent = state.round + '라운드';
     playCat.textContent = catLabel(state.cat);
@@ -294,6 +296,7 @@
 
   function showResult(rec) {
     play.hidden = true; setup.hidden = true; result.hidden = false;
+    document.body.classList.remove('is-playing');
     $('resultKicker').textContent = rec.name + ' · ' + rec.round + '라운드';
     $('resScore').textContent = rec.correct.length;
     $('resultMeta').textContent = catLabel(rec.cat) + ' · ' + rec.dur + '초 · 패스 ' + rec.pass.length + '개';
@@ -604,6 +607,16 @@
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && running) tick();
   });
+
+  /* ── 게임 방법 시트 ───────────────────── */
+  (function () {
+    var m = document.getElementById('helpModal');
+    if (!m) return;
+    var o = document.getElementById('helpBtn'), c = document.getElementById('helpClose');
+    if (o) o.addEventListener('click', function () { if (m.showModal) m.showModal(); else m.setAttribute('open',''); });
+    if (c) c.addEventListener('click', function () { if (m.close) m.close(); else m.removeAttribute('open'); });
+    m.addEventListener('click', function (e) { if (e.target === m && m.close) m.close(); });
+  })();
 
   /* ── 시작 ─────────────────────────────── */
   CATS.forEach(function (c) {
