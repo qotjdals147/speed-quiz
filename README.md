@@ -1,12 +1,12 @@
 # 60초 스피드 퀴즈 (speed-quiz)
 
-앱팩(AppPack) 스낵 시리즈 — 몸으로 말해요·인물·연예인·영화·드라마·음식·브랜드 제시어 160개로
+앱팩(AppFac) 스낵 시리즈 — 몸으로 말해요·인물·연예인·영화·드라마·음식·브랜드 제시어 160개로
 하는 모임용 스피드 퀴즈 웹앱입니다.
 
 - 배포: https://snack-speed-quiz.pages.dev (Cloudflare Pages, 앱팩 공용 계정)
 - 저장소 이름은 `speed-quiz`입니다. `speed-quiz.pages.dev`는 이미 다른 사람이 쓰고 있어
   배포 프로젝트 이름을 `snack-speed-quiz`로 정했습니다.
-- 포탈: https://apppack.pages.dev
+- 포탈: https://appfac.pages.dev
 
 ## 기능
 - 카테고리: 랜덤 전체 / 몸으로 말해요 / 인물·연예인 / 영화·드라마 / 음식·브랜드 (각 40개)
